@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Kode Wilayah Administrasi Indonesia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Header / Navbar Responsif (Mobile, Tablet & Desktop) -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between gap-3">
+                <!-- Brand Logo & Judul -->
+                <a href="#" class="flex items-center gap-3 min-w-0 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <!-- Icon Peta / Lokasi -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">Kode Wilayah Indonesia</h1>
+                        <p class="text-xs text-slate-500 truncate">Basis Data Wilayah Administrasi &bull; CSV</p>
+                    </div>
+                </a>
+
+                <!-- Navigasi & Aksi Desktop (Tampil pada layar >= 1024px / lg) -->
+                <nav aria-label="Navigasi Utama Desktop" class="hidden lg:flex items-center gap-2 xl:gap-3">
+                    <a href="#statsSection" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">
+                        Ringkasan
+                    </a>
+                    <a href="#filterSection" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">
+                        Pencarian
+                    </a>
+                    <a href="#tableSection" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">
+                        Data Tabel
+                    </a>
+                    <a href="https://github.com/okibayu/Kode-Wilayah" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition inline-flex items-center gap-1">
+                        <span>GitHub</span>
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+
+                    <div class="h-5 w-px bg-slate-200 mx-1"></div>
+
+                    <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Memuat Data...
+                    </span>
+
+                    <button id="exportBtn" disabled onclick="exportFilteredCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm whitespace-nowrap">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Export CSV</span>
+                    </button>
+                </nav>
+
+                <!-- Kontrol Ringkas & Tombol Hamburger (Tampil pada Mobile & Tablet < 1024px) -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <!-- Indikator titik status ringkas di mobile -->
+                    <span id="statusDotMobile" title="Status Data" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+
+                    <button
+                        id="mobileMenuBtn"
+                        type="button"
+                        onclick="toggleMobileMenu()"
+                        aria-controls="mobileMenuDrawer"
+                        aria-expanded="false"
+                        aria-label="Buka menu navigasi"
+                        class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+                    >
+                        <!-- Ikon Hamburger -->
+                        <svg id="hamburgerIcon" class="w-6 h-6 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Ikon Tutup (X) -->
+                        <svg id="closeMenuIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Menu Lipat (Drawer) untuk Mobile & Tablet -->
+        <div id="mobileMenuDrawer" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-4 shadow-lg">
+            <!-- Status Basis Data -->
+            <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                <span class="text-xs font-semibold text-slate-500">Status Basis Data</span>
+                <span id="statusBadgeMobile" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    Memuat Data...
+                </span>
+            </div>
+
+            <!-- Tautan Navigasi Touch-Friendly -->
+            <nav aria-label="Navigasi Mobile dan Tablet" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a href="#statsSection" onclick="closeMobileMenu()" class="flex items-center gap-3 p-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-100 transition">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </span>
+                    <span>Ringkasan Statistik</span>
+                </a>
+
+                <a href="#filterSection" onclick="closeMobileMenu()" class="flex items-center gap-3 p-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-100 transition">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </span>
+                    <span>Pencarian & Filter</span>
+                </a>
+
+                <a href="#tableSection" onclick="closeMobileMenu()" class="flex items-center gap-3 p-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-100 transition">
+                    <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </span>
+                    <span>Tabel Data Wilayah</span>
+                </a>
+
+                <a href="https://github.com/okibayu/Kode-Wilayah" target="_blank" rel="noopener" onclick="closeMobileMenu()" class="flex items-center gap-3 p-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-transparent transition">
+                    <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </span>
+                    <span>Repositori GitHub</span>
+                </a>
+            </nav>
+
+            <!-- Tombol Aksi Utama di Mobile/Tablet -->
+            <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+                <button onclick="resetAllFilters(); closeMobileMenu();" class="flex-1 py-3 px-4 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-semibold inline-flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Reset Semua Filter</span>
+                </button>
+                <button id="exportBtnMobile" disabled onclick="exportFilteredCSV(); closeMobileMenu();" class="flex-1 py-3 px-4 rounded-xl bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold inline-flex items-center justify-center gap-2 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span>Export CSV Hasil Filter</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Loading State Overlay Card -->
+        <div id="loadingState" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center shadow-sm">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 mb-4">
+                <svg class="w-7 h-7 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">Mengunduh & Memetakan Data Wilayah...</h2>
+            <p id="loadingSubtext" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Menghubungkan ke repositori GitHub dan membangun indeks relasi hierarki.</p>
+            <div class="w-full max-w-xs mx-auto bg-slate-100 rounded-full h-2 mt-5 overflow-hidden">
+                <div id="loadingProgress" class="bg-emerald-600 h-2 rounded-full transition-all duration-300 w-1/3"></div>
+            </div>
+        </div>
+
+        <!-- Error State Card -->
+        <div id="errorState" class="hidden bg-white rounded-2xl border border-rose-200 p-8 text-center shadow-sm">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">Gagal Memuat Data Wilayah</h2>
+            <p id="errorMessage" class="text-sm text-slate-600 mt-1 max-w-lg mx-auto">Terjadi gangguan jaringan saat mengambil berkas CSV dari GitHub.</p>
+            <button onclick="initApp()" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Coba Muat Ulang
+            </button>
+        </div>
+
+        <!-- Main Interactive Dashboard (Hidden until loaded) -->
+        <div id="dashboardContent" class="hidden space-y-6">
+
+            <!-- Summary Statistics Cards -->
+            <section id="statsSection" class="scroll-mt-20 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500">Total Entitas</p>
+                    <p id="statTotal" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 font-mono">0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm border-l-4 border-l-indigo-500">
+                    <p class="text-xs font-medium text-slate-500">Provinsi</p>
+                    <p id="statProv" class="text-xl sm:text-2xl font-bold text-indigo-700 mt-1 font-mono">0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm border-l-4 border-l-sky-500">
+                    <p class="text-xs font-medium text-slate-500">Kabupaten / Kota</p>
+                    <p id="statKab" class="text-xl sm:text-2xl font-bold text-sky-700 mt-1 font-mono">0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm border-l-4 border-l-amber-500">
+                    <p class="text-xs font-medium text-slate-500">Kecamatan</p>
+                    <p id="statKec" class="text-xl sm:text-2xl font-bold text-amber-700 mt-1 font-mono">0</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm border-l-4 border-l-emerald-500 col-span-2 sm:col-span-1">
+                    <p class="text-xs font-medium text-slate-500">Kelurahan / Desa</p>
+                    <p id="statKel" class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1 font-mono">0</p>
+                </div>
+            </section>
+
+            <!-- Search & Cascading Filters Panel -->
+            <section id="filterSection" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+                <!-- Search Input Bar -->
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Cari nama wilayah (misal: Gambir, Bandung) atau kode wilayah (misal: 31.71 atau 3171)..."
+                        class="w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                    >
+                    <button
+                        id="clearSearchBtn"
+                        onclick="clearSearch()"
+                        title="Hapus pencarian"
+                        class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Cascading Hierarchy Dropdowns -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                    <div>
+                        <label for="filterProv" class="block text-xs font-semibold text-slate-600 mb-1">1. Filter Provinsi</label>
+                        <select id="filterProv" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="">Semua Provinsi</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filterKab" class="block text-xs font-semibold text-slate-600 mb-1">2. Filter Kabupaten / Kota</label>
+                        <select id="filterKab" disabled class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 disabled:bg-slate-100 disabled:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="">Semua Kab / Kota</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filterKec" class="block text-xs font-semibold text-slate-600 mb-1">3. Filter Kecamatan</label>
+                        <select id="filterKec" disabled class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 disabled:bg-slate-100 disabled:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="">Semua Kecamatan</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button onclick="resetAllFilters()" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-semibold inline-flex items-center justify-center gap-2 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Reset Filter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Level Tabs / Chips -->
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div id="levelTabs" class="flex flex-wrap items-center gap-2">
+                        <button data-level="ALL" class="level-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition">
+                            Semua <span id="countAll" class="ml-1 px-1.5 py-0.5 rounded-md bg-white/20 text-xs font-mono">0</span>
+                        </button>
+                        <button data-level="PROV" class="level-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Provinsi <span id="countProv" class="ml-1 px-1.5 py-0.5 rounded-md bg-white text-slate-600 text-xs font-mono">0</span>
+                        </button>
+                        <button data-level="KAB" class="level-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Kab/Kota <span id="countKab" class="ml-1 px-1.5 py-0.5 rounded-md bg-white text-slate-600 text-xs font-mono">0</span>
+                        </button>
+                        <button data-level="KEC" class="level-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Kecamatan <span id="countKec" class="ml-1 px-1.5 py-0.5 rounded-md bg-white text-slate-600 text-xs font-mono">0</span>
+                        </button>
+                        <button data-level="KEL" class="level-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Kelurahan/Desa <span id="countKel" class="ml-1 px-1.5 py-0.5 rounded-md bg-white text-slate-600 text-xs font-mono">0</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                        <span>Tampilkan:</span>
+                        <select id="pageSizeSelect" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="25" selected>25 baris</option>
+                            <option value="50">50 baris</option>
+                            <option value="100">100 baris</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Table Card -->
+            <section id="tableSection" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Table Info Header -->
+                <div class="px-4 sm:px-6 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+                    <div id="resultSummary">Menampilkan 0 hasil</div>
+                    <div id="queryPerf" class="text-xs text-slate-400 font-mono"></div>
+                </div>
+
+                <!-- Responsive Table Wrapper -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-4 sm:px-6 w-40">Kode Wilayah</th>
+                                <th class="py-3.5 px-4">Nama Wilayah</th>
+                                <th class="py-3.5 px-4 w-40">Tingkat</th>
+                                <th class="py-3.5 px-4 hidden md:table-cell">Jalur Hierarki Induk</th>
+                                <th class="py-3.5 px-4 sm:px-6 text-right w-44">Aksi Cepat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rows injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyResultState" class="hidden py-14 px-4 text-center">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold text-slate-900">Tidak ada wilayah yang cocok</h3>
+                    <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci lain atau atur ulang filter wilayah di atas.</p>
+                </div>
+
+                <!-- Pagination Controls -->
+                <div id="paginationBar" class="px-4 sm:px-6 py-4 bg-slate-50/70 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div id="pageInfoText" class="text-xs sm:text-sm text-slate-600">
+                        Halaman <span class="font-semibold text-slate-900">1</span> dari <span class="font-semibold text-slate-900">1</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="firstPageBtn" onclick="goToPage(1)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            Awal
+                        </button>
+                        <button id="prevPageBtn" onclick="changePage(-1)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            &larr; Sebelumnya
+                        </button>
+                        <button id="nextPageBtn" onclick="changePage(1)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            Berikutnya &rarr;
+                        </button>
+                        <button id="lastPageBtn" onclick="goToLastPage()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            Akhir
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Sumber Data: <a href="https://github.com/okibayu/Kode-Wilayah" target="_blank" rel="noopener" class="text-emerald-600 hover:underline font-medium">okibayu/Kode-Wilayah</a> (kodewilayah.csv)</p>
+            <p>Klasifikasi Otomatis: Provinsi (2) &bull; Kab/Kota (5) &bull; Kecamatan (8) &bull; Kelurahan/Desa (13)</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /**
+         * Konfigurasi Sumber Data & State Aplikasi
+         */
+        const CSV_URL = 'https://raw.githubusercontent.com/okibayu/Kode-Wilayah/refs/heads/main/kodewilayah.csv';
+
+        const LEVEL_META = {
+            PROV: {
+                label: 'Provinsi',
+                badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            },
+            KAB: {
+                label: 'Kabupaten / Kota',
+                badgeClass: 'bg-sky-50 text-sky-700 border-sky-200'
+            },
+            KEC: {
+                label: 'Kecamatan',
+                badgeClass: 'bg-amber-50 text-amber-700 border-amber-200'
+            },
+            KEL: {
+                label: 'Kelurahan / Desa',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            }
+        };
+
+        const state = {
+            allData: [],
+            provinces: [],
+            kabupatens: [],
+            kecamatans: [],
+            lookupMap: new Map(),
+            filteredData: [],
+            searchQuery: '',
+            selectedProv: '',
+            selectedKab: '',
+            selectedKec: '',
+            selectedLevel: 'ALL',
+            currentPage: 1,
+            pageSize: 25
+        };
+
+        /**
+         * Sinkronisasi Status & Tombol Export pada Header Desktop maupun Mobile/Tablet
+         */
+        function syncHeaderStatus(type, text) {
+            const desktopBadge = document.getElementById('statusBadge');
+            const mobileBadge = document.getElementById('statusBadgeMobile');
+            const mobileDot = document.getElementById('statusDotMobile');
+
+            const styles = {
+                loading: {
+                    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap',
+                    dot: 'w-2 h-2 rounded-full bg-amber-500 animate-pulse',
+                    headerDot: 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0'
+                },
+                ready: {
+                    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap',
+                    dot: 'w-2 h-2 rounded-full bg-emerald-500',
+                    headerDot: 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0'
+                },
+                error: {
+                    badge: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap',
+                    dot: 'w-2 h-2 rounded-full bg-rose-500',
+                    headerDot: 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0'
+                }
+            };
+
+            const cfg = styles[type];
+            const inner = `<span class="${cfg.dot}"></span> ${escapeHTML(text)}`;
+
+            if (desktopBadge) {
+                desktopBadge.className = cfg.badge;
+                desktopBadge.innerHTML = inner;
+            }
+            if (mobileBadge) {
+                mobileBadge.className = cfg.badge;
+                mobileBadge.innerHTML = inner;
+            }
+            if (mobileDot) {
+                mobileDot.className = cfg.headerDot;
+                mobileDot.title = text;
+            }
+        }
+
+        function setExportButtonsDisabled(disabled) {
+            const btnDesktop = document.getElementById('exportBtn');
+            const btnMobile = document.getElementById('exportBtnMobile');
+            if (btnDesktop) btnDesktop.disabled = disabled;
+            if (btnMobile) btnMobile.disabled = disabled;
+        }
+
+        /**
+         * Kontrol Menu Hamburger (Mobile & Tablet)
+         */
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const btn = document.getElementById('mobileMenuBtn');
+            const iconOpen = document.getElementById('hamburgerIcon');
+            const iconClose = document.getElementById('closeMenuIcon');
+
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                btn.setAttribute('aria-label', 'Tutup menu navigasi');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const btn = document.getElementById('mobileMenuBtn');
+            const iconOpen = document.getElementById('hamburgerIcon');
+            const iconClose = document.getElementById('closeMenuIcon');
+
+            if (!drawer || drawer.classList.contains('hidden')) return;
+            drawer.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Buka menu navigasi');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }
+
+        /**
+         * Inisialisasi & Pengambilan Data CSV dari GitHub
+         */
+        async function initApp() {
+            const loadingEl = document.getElementById('loadingState');
+            const errorEl = document.getElementById('errorState');
+            const dashEl = document.getElementById('dashboardContent');
+            const progressBar = document.getElementById('loadingProgress');
+
+            loadingEl.classList.remove('hidden');
+            errorEl.classList.add('hidden');
+            dashEl.classList.add('hidden');
+            progressBar.style.width = '30%';
+
+            syncHeaderStatus('loading', 'Memuat Data...');
+            setExportButtonsDisabled(true);
+
+            try {
+                const response = await fetch(CSV_URL);
+                if (!response.ok) {
+                    throw new Error(`HTTP Error ${response.status}: Gagal mengunduh berkas CSV.`);
+                }
+
+                progressBar.style.width = '65%';
+                document.getElementById('loadingSubtext').textContent = 'Memproses puluhan ribu baris dan membangun relasi hierarki...';
+
+                const csvText = await response.text();
+
+                // Beri jeda microtask agar UI sempat merender progress bar
+                await new Promise(r => setTimeout(r, 30));
+
+                parseAndIndexCSV(csvText);
+                progressBar.style.width = '100%';
+
+                populateProvinceDropdown();
+                applyFilters();
+
+                // Update status badge di desktop & mobile
+                syncHeaderStatus('ready', `${state.allData.length.toLocaleString('id-ID')} Data Siap`);
+                setExportButtonsDisabled(false);
+
+                loadingEl.classList.add('hidden');
+                dashEl.classList.remove('hidden');
+
+            } catch (err) {
+                console.error('Error fetching CSV:', err);
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                document.getElementById('errorMessage').textContent = err.message || 'Gagal terhubung ke server GitHub.';
+
+                syncHeaderStatus('error', 'Gagal Memuat');
+            }
+        }
+
+        /**
+         * Parsing CSV berkecepatan tinggi (~91.000 baris) & pembangunan parent lookup
+         */
+        function parseAndIndexCSV(csvText) {
+            const lines = csvText.split(/\r?\n/);
+            const rawEntries = [];
+            const lookup = new Map();
+
+            let countProv = 0, countKab = 0, countKec = 0, countKel = 0;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+
+                // Pisahkan koma pertama (mendukung nama wilayah yang mengandung koma atau tanda kutip)
+                const commaIdx = line.indexOf(',');
+                if (commaIdx === -1) continue;
+
+                const code = line.slice(0, commaIdx).trim().replace(/^"|"$/g, '');
+                let name = line.slice(commaIdx + 1).trim().replace(/^"|"$/g, '');
+
+                // Lewati baris header jika ada (misal: kode,nama)
+                if (i === 0 && !/^\d/.test(code)) continue;
+
+                // Klasifikasi tingkat berdasarkan panjang struktur kode wilayah
+                let level = '';
+                const len = code.length;
+                if (len === 2) {
+                    level = 'PROV';
+                    countProv++;
+                } else if (len === 5) {
+                    level = 'KAB';
+                    countKab++;
+                } else if (len === 8) {
+                    level = 'KEC';
+                    countKec++;
+                } else if (len === 13) {
+                    level = 'KEL';
+                    countKel++;
+                } else {
+                    continue;
+                }
+
+                lookup.set(code, name);
+                rawEntries.push({ code, name, level });
+            }
+
+            state.lookupMap = lookup;
+            const allData = [];
+            const provinces = [];
+            const kabupatens = [];
+            const kecamatans = [];
+
+            // Bangun jalur hierarki lengkap & pre-compute string pencarian huruf kecil
+            for (let i = 0; i < rawEntries.length; i++) {
+                const item = rawEntries[i];
+                const { code, name, level } = item;
+
+                const provCode = code.slice(0, 2);
+                const kabCode = lenAtLeast(code, 5) ? code.slice(0, 5) : '';
+                const kecCode = lenAtLeast(code, 8) ? code.slice(0, 8) : '';
+
+                const provName = lookup.get(provCode) || '';
+                const kabName = kabCode ? (lookup.get(kabCode) || '') : '';
+                const kecName = kecCode ? (lookup.get(kecCode) || '') : '';
+
+                let hierarchyPath = '';
+                if (level === 'PROV') {
+                    hierarchyPath = 'Tingkat Nasional (Provinsi)';
+                } else if (level === 'KAB') {
+                    hierarchyPath = provName;
+                } else if (level === 'KEC') {
+                    hierarchyPath = `${provName} > ${kabName}`;
+                } else if (level === 'KEL') {
+                    hierarchyPath = `${provName} > ${kabName} > ${kecName}`;
+                }
+
+                const record = {
+                    code,
+                    codePlain: code.replace(/\./g, ''), // Untuk pencarian tanpa titik (misal 3171)
+                    name,
+                    nameLower: name.toLowerCase(),
+                    level,
+                    provCode,
+                    kabCode,
+                    kecCode,
+                    hierarchyPath
+                };
+
+                allData.push(record);
+
+                if (level === 'PROV') provinces.push(record);
+                else if (level === 'KAB') kabupatens.push(record);
+                else if (level === 'KEC') kecamatans.push(record);
+            }
+
+            state.allData = allData;
+            state.provinces = provinces;
+            state.kabupatens = kabupatens;
+            state.kecamatans = kecamatans;
+
+            // Update kartu statistik global
+            document.getElementById('statTotal').textContent = allData.length.toLocaleString('id-ID');
+            document.getElementById('statProv').textContent = countProv.toLocaleString('id-ID');
+            document.getElementById('statKab').textContent = countKab.toLocaleString('id-ID');
+            document.getElementById('statKec').textContent = countKec.toLocaleString('id-ID');
+            document.getElementById('statKel').textContent = countKel.toLocaleString('id-ID');
+        }
+
+        function lenAtLeast(str, min) {
+            return str.length >= min;
+        }
+
+        /**
+         * Pengisian Dropdown Cascading (Provinsi -> Kab/Kota -> Kecamatan)
+         */
+        function populateProvinceDropdown() {
+            const select = document.getElementById('filterProv');
+            const fragment = document.createDocumentFragment();
+
+            state.provinces.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.code;
+                opt.textContent = `${p.code} — ${p.name}`;
+                fragment.appendChild(opt);
+            });
+
+            select.innerHTML = `<option value="">Semua Provinsi (${state.provinces.length})</option>`;
+            select.appendChild(fragment);
+        }
+
+        function populateKabupatenDropdown(provCode) {
+            const select = document.getElementById('filterKab');
+            if (!provCode) {
+                select.innerHTML = '<option value="">Semua Kab / Kota</option>';
+                select.disabled = true;
+                return;
+            }
+
+            const filtered = state.kabupatens.filter(k => k.provCode === provCode);
+            const fragment = document.createDocumentFragment();
+
+            filtered.forEach(k => {
+                const opt = document.createElement('option');
+                opt.value = k.code;
+                opt.textContent = `${k.code} — ${k.name}`;
+                fragment.appendChild(opt);
+            });
+
+            select.innerHTML = `<option value="">Semua Kab / Kota (${filtered.length})</option>`;
+            select.appendChild(fragment);
+            select.disabled = false;
+        }
+
+        function populateKecamatanDropdown(kabCode) {
+            const select = document.getElementById('filterKec');
+            if (!kabCode) {
+                select.innerHTML = '<option value="">Semua Kecamatan</option>';
+                select.disabled = true;
+                return;
+            }
+
+            const filtered = state.kecamatans.filter(kec => kec.kabCode === kabCode);
+            const fragment = document.createDocumentFragment();
+
+            filtered.forEach(kec => {
+                const opt = document.createElement('option');
+                opt.value = kec.code;
+                opt.textContent = `${kec.code} — ${kec.name}`;
+                fragment.appendChild(opt);
+            });
+
+            select.innerHTML = `<option value="">Semua Kecamatan (${filtered.length})</option>`;
+            select.appendChild(fragment);
+            select.disabled = false;
+        }
+
+        /**
+         * Logika Utama Filtering & Penghitungan Jumlah per Tingkat
+         */
+        function applyFilters() {
+            const t0 = performance.now();
+
+            const rawQuery = state.searchQuery.trim().toLowerCase();
+            const plainQuery = rawQuery.replace(/\./g, '');
+            const { selectedProv, selectedKab, selectedKec, selectedLevel } = state;
+
+            let cAll = 0, cProv = 0, cKab = 0, cKec = 0, cKel = 0;
+            const finalResults = [];
+
+            const data = state.allData;
+            const len = data.length;
+
+            for (let i = 0; i < len; i++) {
+                const item = data[i];
+
+                // 1. Filter Cascading Hierarki
+                if (selectedProv && item.provCode !== selectedProv) continue;
+                if (selectedKab && item.kabCode !== selectedKab) continue;
+                if (selectedKec && item.kecCode !== selectedKec) continue;
+
+                // 2. Filter Pencarian Kata Kunci (Nama / Kode bertitik / Kode tanpa titik)
+                if (rawQuery) {
+                    const matchName = item.nameLower.includes(rawQuery);
+                    const matchCode = item.code.includes(rawQuery) || (plainQuery.length > 0 && item.codePlain.includes(plainQuery));
+                    if (!matchName && !matchCode) continue;
+                }
+
+                // Hitung distribusi level sebelum filter tab level diterapkan
+                cAll++;
+                if (item.level === 'PROV') cProv++;
+                else if (item.level === 'KAB') cKab++;
+                else if (item.level === 'KEC') cKec++;
+                else if (item.level === 'KEL') cKel++;
+
+                // 3. Filter Tab Tingkat Wilayah
+                if (selectedLevel !== 'ALL' && item.level !== selectedLevel) continue;
+
+                finalResults.push(item);
+            }
+
+            state.filteredData = finalResults;
+            state.currentPage = 1;
+
+            // Update angka counter pada tab tingkat wilayah
+            document.getElementById('countAll').textContent = cAll.toLocaleString('id-ID');
+            document.getElementById('countProv').textContent = cProv.toLocaleString('id-ID');
+            document.getElementById('countKab').textContent = cKab.toLocaleString('id-ID');
+            document.getElementById('countKec').textContent = cKec.toLocaleString('id-ID');
+            document.getElementById('countKel').textContent = cKel.toLocaleString('id-ID');
+
+            const t1 = performance.now();
+            document.getElementById('queryPerf').textContent = `Waktu filter: ${(t1 - t0).toFixed(1)} ms`;
+
+            renderTable();
+        }
+
+        /**
+         * Rendering Tabel dengan Paginasi & Keyword Highlighting
+         */
+        function renderTable() {
+            const tbody = document.getElementById('resultsTableBody');
+            const emptyState = document.getElementById('emptyResultState');
+            const paginationBar = document.getElementById('paginationBar');
+            const totalItems = state.filteredData.length;
+
+            if (totalItems === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                paginationBar.classList.add('hidden');
+                document.getElementById('resultSummary').innerHTML = 'Menampilkan <span class="font-semibold text-slate-900">0</span> hasil';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            paginationBar.classList.remove('hidden');
+
+            const totalPages = Math.ceil(totalItems / state.pageSize);
+            if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+            const startIdx = (state.currentPage - 1) * state.pageSize;
+            const endIdx = Math.min(startIdx + state.pageSize, totalItems);
+            const pageSlice = state.filteredData.slice(startIdx, endIdx);
+
+            const query = state.searchQuery.trim();
+            let rowsHTML = '';
+
+            for (let i = 0; i < pageSlice.length; i++) {
+                const item = pageSlice[i];
+                const meta = LEVEL_META[item.level];
+
+                const highlightedCode = highlightText(item.code, query);
+                const highlightedName = highlightText(item.name, query);
+                const safeFullInfo = escapeAttr(`${item.code} - ${item.name} (${meta.label}) | ${item.hierarchyPath}`);
+
+                rowsHTML += `
+                    <tr class="hover:bg-slate-50/90 transition-colors group">
+                        <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono text-xs sm:text-sm font-semibold border border-slate-200">
+                                ${highlightedCode}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-semibold text-slate-900 text-sm">${highlightedName}</div>
+                            <!-- Tampilan hierarki khusus layar kecil (mobile) -->
+                            <div class="md:hidden text-xs text-slate-500 mt-0.5 line-clamp-1">${escapeHTML(item.hierarchyPath)}</div>
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${meta.badgeClass}">
+                                ${meta.label}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 hidden md:table-cell text-xs text-slate-600">
+                            ${escapeHTML(item.hierarchyPath)}
+                        </td>
+                        <td class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                                <button
+                                    onclick="copyToClipboard('${escapeAttr(item.code)}', 'Kode ${escapeAttr(item.code)} berhasil disalin!')"
+                                    title="Salin Kode Wilayah"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 text-slate-600 text-xs font-medium transition shadow-2xs"
+                                >
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    <span>Kode</span>
+                                </button>
+                                <button
+                                    onclick="copyToClipboard('${safeFullInfo}', 'Informasi lengkap wilayah disalin!')"
+                                    title="Salin Info Lengkap"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-medium transition shadow-2xs"
+                                >
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                    </svg>
+                                    <span class="hidden sm:inline">Info</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            tbody.innerHTML = rowsHTML;
+
+            // Update teks ringkasan & tombol paginasi
+            document.getElementById('resultSummary').innerHTML =
+                `Menampilkan <span class="font-semibold text-slate-900">${(startIdx + 1).toLocaleString('id-ID')}–${endIdx.toLocaleString('id-ID')}</span> dari <span class="font-semibold text-emerald-700">${totalItems.toLocaleString('id-ID')}</span> hasil`;
+
+            document.getElementById('pageInfoText').innerHTML =
+                `Halaman <span class="font-semibold text-slate-900">${state.currentPage.toLocaleString('id-ID')}</span> dari <span class="font-semibold text-slate-900">${totalPages.toLocaleString('id-ID')}</span>`;
+
+            document.getElementById('firstPageBtn').disabled = state.currentPage <= 1;
+            document.getElementById('prevPageBtn').disabled = state.currentPage <= 1;
+            document.getElementById('nextPageBtn').disabled = state.currentPage >= totalPages;
+            document.getElementById('lastPageBtn').disabled = state.currentPage >= totalPages;
+        }
+
+        /**
+         * Utilitas Highlighting Kata Kunci & Sanitasi HTML
+         */
+        function highlightText(text, query) {
+            const safeText = escapeHTML(text);
+            if (!query) return safeText;
+
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return safeText.replace(regex, '<mark class="bg-amber-200/80 text-slate-900 rounded px-0.5 font-semibold">$1</mark>');
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        /**
+         * Kontrol Paginasi
+         */
+        function changePage(delta) {
+            const totalPages = Math.ceil(state.filteredData.length / state.pageSize);
+            const next = state.currentPage + delta;
+            if (next >= 1 && next <= totalPages) {
+                state.currentPage = next;
+                renderTable();
+            }
+        }
+
+        function goToPage(page) {
+            state.currentPage = page;
+            renderTable();
+        }
+
+        function goToLastPage() {
+            const totalPages = Math.ceil(state.filteredData.length / state.pageSize);
+            state.currentPage = Math.max(1, totalPages);
+            renderTable();
+        }
+
+        /**
+         * Salin ke Clipboard (Kompatibel Iframe) & Notifikasi Toast
+         */
+        function copyToClipboard(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Berhasil disalin ke papan klip!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', true);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showToast(message, isError = false) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${
+                isError
+                    ? 'bg-rose-900 text-white border-rose-700'
+                    : 'bg-slate-900 text-white border-slate-700'
+            }`;
+
+            toast.innerHTML = `
+                <svg class="w-4 h-4 ${isError ? 'text-rose-400' : 'text-emerald-400'} shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>${escapeHTML(message)}</span>
+            `;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        /**
+         * Export Hasil Filter ke File CSV
+         */
+        function exportFilteredCSV() {
+            if (state.filteredData.length === 0) {
+                showToast('Tidak ada data untuk diekspor.', true);
+                return;
+            }
+
+            const headers = ['Kode Wilayah', 'Nama Wilayah', 'Tingkat Wilayah', 'Jalur Hierarki Induk'];
+            const rows = [headers.join(',')];
+
+            for (let i = 0; i < state.filteredData.length; i++) {
+                const item = state.filteredData[i];
+                const levelLabel = LEVEL_META[item.level].label;
+                rows.push([
+                    `"${item.code}"`,
+                    `"${item.name.replace(/"/g, '""')}"`,
+                    `"${levelLabel}"`,
+                    `"${item.hierarchyPath.replace(/"/g, '""')}"`
+                ].join(','));
+            }
+
+            const csvBlob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(csvBlob);
+            const link = document.createElement('a');
+            const timestamp = new Date().toISOString().slice(0, 10);
+
+            link.href = url;
+            link.setAttribute('download', `kode-wilayah-indonesia_${timestamp}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(`Berhasil mengunduh ${state.filteredData.length.toLocaleString('id-ID')} baris CSV!`);
+        }
+
+        /**
+         * Reset & Clear Helpers
+         */
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            state.searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            applyFilters();
+            input.focus();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            state.searchQuery = '';
+
+            document.getElementById('filterProv').value = '';
+            state.selectedProv = '';
+
+            populateKabupatenDropdown('');
+            state.selectedKab = '';
+
+            populateKecamatanDropdown('');
+            state.selectedKec = '';
+
+            setActiveLevelTab('ALL');
+            applyFilters();
+            showToast('Semua filter telah diatur ulang.');
+        }
+
+        function setActiveLevelTab(level) {
+            state.selectedLevel = level;
+            document.querySelectorAll('.level-tab').forEach(btn => {
+                const isTarget = btn.dataset.level === level;
+                const badge = btn.querySelector('span');
+                if (isTarget) {
+                    btn.className = 'level-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition';
+                    badge.className = 'ml-1 px-1.5 py-0.5 rounded-md bg-white/20 text-xs font-mono';
+                } else {
+                    btn.className = 'level-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                    badge.className = 'ml-1 px-1.5 py-0.5 rounded-md bg-white text-slate-600 text-xs font-mono';
+                }
+            });
+        }
+
+        /**
+         * Event Listeners dengan Debounce
+         */
+        let searchDebounceTimer = null;
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value;
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (val.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                state.searchQuery = val;
+                applyFilters();
+            }, 150);
+        });
+
+        document.getElementById('filterProv').addEventListener('change', (e) => {
+            state.selectedProv = e.target.value;
+            state.selectedKab = '';
+            state.selectedKec = '';
+            populateKabupatenDropdown(state.selectedProv);
+            populateKecamatanDropdown('');
+            applyFilters();
+        });
+
+        document.getElementById('filterKab').addEventListener('change', (e) => {
+            state.selectedKab = e.target.value;
+            state.selectedKec = '';
+            populateKecamatanDropdown(state.selectedKab);
+            applyFilters();
+        });
+
+        document.getElementById('filterKec').addEventListener('change', (e) => {
+            state.selectedKec = e.target.value;
+            applyFilters();
+        });
+
+        document.querySelectorAll('.level-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setActiveLevelTab(btn.dataset.level);
+                applyFilters();
+            });
+        });
+
+        document.getElementById('pageSizeSelect').addEventListener('change', (e) => {
+            state.pageSize = parseInt(e.target.value, 10) || 25;
+            state.currentPage = 1;
+            renderTable();
+        });
+
+        // Tutup menu mobile jika tombol Escape ditekan atau layar diperbesar ke desktop
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) closeMobileMenu();
+        });
+
+        // Mulai aplikasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
