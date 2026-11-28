@@ -1,6 +1,6 @@
 # Eksplorasi Kode Wilayah Administrasi Indonesia
 
-Aplikasi web interaktif berbasis satu berkas (*single-file*) HTML, Tailwind CSS, dan Vanilla JavaScript untuk melakukan pencarian, pemfilteran bertingkat (*cascading*), dan penelusuran puluhan ribu data **Kode Wilayah Administrasi Indonesia** secara cepat langsung di peramban (*client-side*).
+Aplikasi web interaktif berbasis satu berkas (*single-file*) HTML, Tailwind CSS, dan Vanilla JavaScript untuk melakukan pencarian, pemfilteran bertingkat (*cascading*), dan penelusuran puluhan ribu data **Kode Wilayah Administrasi Indonesia (Permendagri 72_2019)** secara cepat langsung di peramban (*client-side*).
 
 ---
 
